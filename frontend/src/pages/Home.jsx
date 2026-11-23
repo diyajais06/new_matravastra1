@@ -111,7 +111,7 @@ const NewDrops = ({ items }) => {
       </div>
     </div>
     <div ref={rail} className="mx-auto mt-14 flex max-w-7xl snap-x snap-mandatory scroll-px-4 sm:scroll-px-6 lg:scroll-px-8 gap-8 overflow-x-auto px-4 pb-6 sm:px-6 lg:px-8 [scrollbar-width:thin]" data-testid="new-drops-rail">
-      {items.map((p, i) => (
+      {(Array.isArray(items) ? items : []).map((p, i) => (
         <div key={p.slug} className="w-[78vw] shrink-0 snap-start sm:w-[340px]"><ProductCard p={p} index={i} /></div>
       ))}
     </div>
@@ -171,12 +171,20 @@ export default function Home() {
         </Reveal>
       </section>
       <section className="mx-auto mt-40 max-w-7xl px-4 sm:px-6 lg:px-8" data-testid="featured-section">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="Most Loved" title="WORN WITH PRIDE" />
-          <Link to="/shop" className="btn-ghost" data-testid="view-all-btn">View All</Link>
-        </div>
-        <div className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">{products.slice(0, 6).map((p, i) => <ProductCard key={p.slug} p={p} index={i} />)}</div>
-      </section>
+  <div className="flex flex-wrap items-end justify-between gap-6">
+    <SectionHead eyebrow="Most Loved" title="WORN WITH PRIDE" />
+    <Link to="/shop" className="btn-ghost" data-testid="view-all-btn">
+      View All
+    </Link>
+  </div>
+
+  <div className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+    {(Array.isArray(products) ? products : []).slice(0, 6).map((p, i) => (
+      <ProductCard key={p.slug} p={p} index={i} />
+    ))}
+  </div>
+</section>
+))}
       <Story />
       <section className="mx-auto mt-40 max-w-7xl px-4 sm:px-6 lg:px-8" data-testid="reviews-section">
         <SectionHead eyebrow="Voices of the Clan" title="WORN ACROSS PURVANCHAL" />
@@ -192,10 +200,14 @@ export default function Home() {
         </div>
       </section>
       <section className="mx-auto mt-40 max-w-4xl px-4 sm:px-6" data-testid="home-faq-section">
-        <SectionHead eyebrow="Good to Know" title="QUESTIONS, ANSWERED" />
-        <div className="mt-12"><FaqList items={FAQS.slice(0, 5)} /></div>
-        <Link to="/faq" className="btn-ghost mt-10" data-testid="home-faq-all-btn">All FAQs</Link>
-      </section>
+  <SectionHead eyebrow="Good to Know" title="QUESTIONS, ANSWERED" />
+  <div className="mt-12">
+    <FaqList items={(Array.isArray(FAQS) ? FAQS : []).slice(0, 5)} />
+  </div>
+  <Link to="/faq" className="btn-ghost mt-10" data-testid="home-faq-all-btn">
+    All FAQs
+  </Link>
+</section>
     </PageTransition>
   );
 }
